@@ -55,7 +55,7 @@
                 <i class="fas fa-gauge-high w-4 text-center"></i>
                 Dashboard Admin
             </a>
-            {{-- <a href="{{route('polis.index') }}"
+            <a href="{{route('polis.index') }}"
                 class="{{ $baseLink }} {{request()->routeIs('polis.*') ? $active : $inactive }}">
                 <i class="fas fa-hospital w-4 text-center"></i>
                 Manajemen Poli
@@ -74,7 +74,7 @@
                 class="{{ $baseLink }} {{request()->routeIs('obat.*') ? $active : $inactive }}">
                 <i class="fas fa-pills w-4 text-center"></i>
                 Manajemen Obat
-            </a> --}}
+            </a>
         </div>
         @endif
 
@@ -123,7 +123,7 @@
                 <i class="fas fa-calendar-days w-4 text-center"></i>
                 Jadwal Periksa
             </a>
-            <a href="{{route('periksa-pasien.index') }}"
+            {{-- <a href="{{route('periksa-pasien.index') }}"
                 class="{{ $baseLink }} {{request()->routeIs('periksa-pasien.*') ? $active : $inactive }}">
                 <i class="fas fa-notes-medical w-4 text-center"></i>
                 Periksa Pasien
@@ -132,7 +132,7 @@
                 class="{{ $baseLink }} {{request()->routeIs('riwayat-pasien.*') ? $active : $inactive }}">
                 <i class="fas fa-clock-rotate-left w-4 text-center"></i>
                 Riwayat Pasien
-            </a>
+            </a> --}}
         </div>
         @endif
 
