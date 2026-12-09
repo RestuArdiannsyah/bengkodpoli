@@ -16,17 +16,17 @@ Aplikasi manajemen klinik berbasis web dengan Laravel 13. Mendukung tiga role: *
 ### Dokter
 | Menu | Fitur | Status |
 |------|-------|--------|
-| Dashboard | Ringkasan jadwal & antrian | ✅ |
+| Dashboard | Halaman sambutan dokter | ✅ |
 | Jadwal Periksa | CRUD jadwal praktik per hari | ✅ |
-| Periksa Pasien | Input hasil pemeriksaan + obat | 🚧 |
-| Riwayat Pasien | Histori pemeriksaan | 🚧 |
+| Periksa Pasien | Input hasil pemeriksaan + resep obat | ✅ |
+| Riwayat Pasien | Histori pemeriksaan & detail pasien | ✅ |
 
 ### Pasien
 | Menu | Fitur | Status |
 |------|-------|--------|
-| Dashboard | Info antrian & riwayat | ✅ |
-| Daftar Periksa | Pendaftaran ke poli dokter | 🚧 |
-| Riwayat Periksa | Histori kunjungan & obat | 🚧 |
+| Dashboard | Halaman sambutan pasien | ✅ |
+| Pendaftaran Periksa | Pendaftaran ke poli & jadwal dokter | ✅ |
+| Riwayat Pendaftaran | Histori pendaftaran (urut terbaru), status, & detail pemeriksaan (catatan, obat, total biaya) | ✅ |
 
 > ✅ Sudah tersedia &nbsp;|&nbsp; 🚧 Belum diimplementasikan
 
@@ -99,12 +99,19 @@ DB_PASSWORD=
 
 Lalu jalankan ulang: `php artisan migrate --seed`
 
+## Pengujian
+
+```bash
+php artisan test
+# Atau jalankan test spesifik fitur riwayat pasien:
+php artisan test --filter=RiwayatPoliTest
+```
+
 ## Catatan Dev
 
-- View `dokter/dashboard` dan `pasien/dashboard` belum dibuat — login sebagai dokter/pasien akan error.
-- Beberapa link sidebar belum terdaftar di `routes/web.php`.
+- Seluruh link sidebar untuk role **Admin**, **Dokter**, dan **Pasien** sudah terdaftar di `routes/web.php`.
 - Field nama pengguna di DB adalah `nama`, bukan `name` (default Laravel).
-- Relasi di model `DaftarPoli` seharusnya `User::class`, bukan `Pasien::class`.
+- Biaya pemeriksaan pada `PeriksaPasienController` otomatis menambahkan jasa pemeriksaan sebesar `Rp 150.000` ke total harga obat.
 
 ## Lisensi
 
