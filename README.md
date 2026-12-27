@@ -30,6 +30,17 @@ Aplikasi manajemen klinik berbasis web dengan Laravel 13. Mendukung tiga role: *
 
 > ✅ Sudah tersedia &nbsp;|&nbsp; 🚧 Belum diimplementasikan
 
+## Progres UAS Capstone
+
+### A. Riwayat Pendaftaran Poli — Selesai
+
+- **Rute:** `routes/web.php` mendaftarkan `pasien.riwayat.index` (`GET /pasien/riwayat`) dan `pasien.riwayat.show` (`GET /pasien/riwayat/{id}`) di dalam grup `auth` dan `role:pasien`.
+- **Controller:** `app/Http/Controllers/Pasien/RiwayatPoliController.php` mengambil pendaftaran berdasarkan ID pasien yang sedang login dan mengurutkannya berdasarkan waktu pendaftaran terbaru. Controller memuat relasi jadwal, dokter, poli, dan pemeriksaan untuk halaman riwayat.
+- **Halaman riwayat:** `resources/views/pasien/riwayat/index.blade.php` menampilkan nama poli, dokter, hari/jam jadwal, waktu pendaftaran, nomor antrian, serta status pemeriksaan. Tombol **Detail** hanya muncul untuk pendaftaran yang sudah diperiksa.
+- **Halaman detail:** `resources/views/pasien/riwayat/show.blade.php` menampilkan informasi pendaftaran, catatan dokter, daftar obat, dan total biaya.
+- **Pembatasan akses:** pencarian detail dibatasi pada pendaftaran milik pasien yang login. Jika pendaftaran belum diperiksa, pasien diarahkan kembali ke halaman riwayat dengan pesan error.
+- **Pengujian:** `tests/Feature/Pasien/RiwayatPoliTest.php` menguji urutan dan kepemilikan riwayat, detail pemeriksaan selesai, serta penolakan akses ke detail yang belum diperiksa atau milik pasien lain.
+
 ## Tech Stack
 
 - PHP ^8.3 + Laravel ^13
