@@ -5,30 +5,25 @@ Aplikasi manajemen klinik berbasis web dengan Laravel 13. Mendukung tiga role: *
 ## Fitur & Menu
 
 ### Admin
-| Menu | Fitur | Status |
-|------|-------|--------|
-| Dashboard | Ringkasan data klinik | ✅ |
-| Poli | CRUD data poli / spesialisasi | ✅ |
-| Dokter | CRUD data dokter + assign poli | ✅ |
-| Pasien | CRUD data pasien | ✅ |
-| Obat | CRUD data obat + harga | ✅ |
+- **Dashboard Admin:** halaman utama untuk mengakses fitur pengelolaan klinik.
+- **Manajemen Poli:** menambah, melihat, mengubah, dan menghapus data poli.
+- **Manajemen Dokter:** mengelola data dokter dan menetapkan poli tempat dokter bertugas.
+- **Manajemen Pasien:** mengelola data pasien.
+- **Manajemen Obat:** mengelola data obat, termasuk nama, kemasan, dan harga.
+- **Profil:** melihat informasi akun dan mengganti password.
 
 ### Dokter
-| Menu | Fitur | Status |
-|------|-------|--------|
-| Dashboard | Halaman sambutan dokter | ✅ |
-| Jadwal Periksa | CRUD jadwal praktik per hari | ✅ |
-| Periksa Pasien | Input hasil pemeriksaan + resep obat | ✅ |
-| Riwayat Pasien | Histori pemeriksaan & detail pasien | ✅ |
+- **Dashboard Dokter:** halaman utama untuk dokter.
+- **Jadwal Periksa:** mengatur jadwal praktik berdasarkan hari dan jam.
+- **Periksa Pasien:** melihat pasien yang terdaftar, mencatat hasil pemeriksaan, dan memberikan resep obat.
+- **Riwayat Pasien:** melihat riwayat pemeriksaan serta detail pemeriksaan pasien.
+- **Profil:** melihat informasi akun dan mengganti password.
 
 ### Pasien
-| Menu | Fitur | Status |
-|------|-------|--------|
-| Dashboard | Halaman sambutan pasien | ✅ |
-| Pendaftaran Periksa | Pendaftaran ke poli & jadwal dokter | ✅ |
-| Riwayat Pendaftaran | Histori pendaftaran (urut terbaru), status, & detail pemeriksaan (catatan, obat, total biaya) | ✅ |
-
-> ✅ Sudah tersedia &nbsp;|&nbsp; 🚧 Belum diimplementasikan
+- **Dashboard Pasien:** halaman utama untuk pasien.
+- **Pendaftaran Periksa:** memilih poli dan jadwal dokter untuk mendaftar pemeriksaan.
+- **Riwayat Pendaftaran:** melihat pendaftaran milik sendiri, urut dari yang terbaru, beserta nomor antrian dan status pemeriksaan. Detail pemeriksaan yang sudah selesai memuat catatan dokter, obat, dan total biaya.
+- **Profil:** melihat informasi akun dan mengganti password.
 
 ## Progres UAS Capstone
 
@@ -40,6 +35,14 @@ Aplikasi manajemen klinik berbasis web dengan Laravel 13. Mendukung tiga role: *
 - **Halaman detail:** `resources/views/pasien/riwayat/show.blade.php` menampilkan informasi pendaftaran, catatan dokter, daftar obat, dan total biaya.
 - **Pembatasan akses:** pencarian detail dibatasi pada pendaftaran milik pasien yang login. Jika pendaftaran belum diperiksa, pasien diarahkan kembali ke halaman riwayat dengan pesan error.
 - **Pengujian:** `tests/Feature/Pasien/RiwayatPoliTest.php` menguji urutan dan kepemilikan riwayat, detail pemeriksaan selesai, serta penolakan akses ke detail yang belum diperiksa atau milik pasien lain.
+
+### C. Ganti Password Tiap Role — Selesai
+
+- **Rute:** `routes/web.php` menyediakan `profile.edit` (`GET /profile`) dan `profile.password.update` (`PUT /profile/password`) untuk semua pengguna yang sudah login.
+- **Controller:** `app/Http/Controllers/ProfileController.php` memvalidasi password lama, password baru minimal 6 karakter, serta konfirmasi password baru. Password hanya disimpan jika password lama benar dan konfirmasi cocok; penyimpanannya menggunakan cast `hashed` di `app/Models/User.php`.
+- **Halaman profil:** `resources/views/profile/edit.blade.php` menampilkan nama, email, role, dan form dengan tiga kolom password. Pesan validasi ditampilkan di bawah kolom terkait, sedangkan pesan sukses ditampilkan oleh `resources/views/components/layouts/app.blade.php`.
+- **Navigasi:** `resources/views/components/partials/sidebar.blade.php` menyediakan tautan Profil untuk setiap role dan tetap menampilkan menu sesuai role ketika halaman profil dibuka.
+- **Pengujian:** `tests/Feature/ProfileControllerTest.php` menguji akses semua role, pergantian password, validasi password lama, panjang dan konfirmasi password baru, serta akses tanpa login.
 
 ## Tech Stack
 
@@ -116,6 +119,8 @@ Lalu jalankan ulang: `php artisan migrate --seed`
 php artisan test
 # Atau jalankan test spesifik fitur riwayat pasien:
 php artisan test --filter=RiwayatPoliTest
+# Pengujian fitur ganti password:
+php artisan test --filter=ProfileControllerTest
 ```
 
 ## Catatan Dev
