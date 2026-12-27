@@ -9,7 +9,8 @@ Aplikasi manajemen klinik berbasis web dengan Laravel 13. Mendukung tiga role: *
 - **Manajemen Poli:** menambah, melihat, mengubah, dan menghapus data poli.
 - **Manajemen Dokter:** mengelola data dokter dan menetapkan poli tempat dokter bertugas.
 - **Manajemen Pasien:** mengelola data pasien.
-- **Manajemen Obat:** mengelola data obat, termasuk nama, kemasan, dan harga.
+- **Manajemen Obat:** mengelola data obat, termasuk nama, kemasan, stok, dan harga.
+- **Export Data:** mengunduh daftar dokter, pasien, dan obat dalam format Excel atau PDF.
 - **Profil:** melihat informasi akun dan mengganti password.
 
 ### Dokter
@@ -35,6 +36,15 @@ Aplikasi manajemen klinik berbasis web dengan Laravel 13. Mendukung tiga role: *
 - **Halaman detail:** `resources/views/pasien/riwayat/show.blade.php` menampilkan informasi pendaftaran, catatan dokter, daftar obat, dan total biaya.
 - **Pembatasan akses:** pencarian detail dibatasi pada pendaftaran milik pasien yang login. Jika pendaftaran belum diperiksa, pasien diarahkan kembali ke halaman riwayat dengan pesan error.
 - **Pengujian:** `tests/Feature/Pasien/RiwayatPoliTest.php` menguji urutan dan kepemilikan riwayat, detail pemeriksaan selesai, serta penolakan akses ke detail yang belum diperiksa atau milik pasien lain.
+
+### B. Export Excel dan PDF — Selesai
+
+- **Halaman admin:** halaman manajemen dokter, pasien, dan obat menyediakan tombol ekspor Excel dan PDF.
+- **Excel:** memakai `maatwebsite/excel` (Laravel Excel 4) melalui kelas di `app/Exports/` untuk menghasilkan file `.xlsx`.
+- **PDF:** memakai `barryvdh/laravel-dompdf` untuk merender tabel melalui template `resources/views/admin/exports/table.blade.php` dan mengunduhnya sebagai PDF.
+- **Data dan akses:** rute ekspor di `routes/web.php` dibatasi untuk admin; data dokter, pasien, dan obat diekspor sesuai kolom manajemen. Ekspor obat mencakup stok dan harga.
+- **Stok obat:** kolom `stok` didefinisikan pada `database/migrations/2026_09_29_040004_create_obat_table.php` dengan nilai awal `0`; stok dapat diatur pada form tambah/edit obat.
+- **Pengujian:** `tests/Feature/AdminExportTest.php` mencakup unduhan enam format/jenis data, pembatasan akses, dan validasi penyimpanan stok.
 
 ### C. Ganti Password Tiap Role — Selesai
 
@@ -121,6 +131,8 @@ php artisan test
 php artisan test --filter=RiwayatPoliTest
 # Pengujian fitur ganti password:
 php artisan test --filter=ProfileControllerTest
+# Pengujian ekspor admin dan stok obat:
+php artisan test --filter=AdminExportTest
 ```
 
 ## Catatan Dev

@@ -11,6 +11,7 @@ class ObatController extends Controller
     public function index()
     {
         $obat = Obat::get();
+
         return view('admin.obat.index', compact('obat'));
     }
 
@@ -24,12 +25,14 @@ class ObatController extends Controller
         $request->validate([
             'nama_obat' => 'required|string|max:255',
             'kemasan' => 'required|string|max:35',
+            'stok' => 'required|integer|min:0',
             'harga' => 'required|integer',
         ]);
 
-        $obat = new Obat();
+        $obat = new Obat;
         $obat->nama_obat = $request->nama_obat;
         $obat->kemasan = $request->kemasan;
+        $obat->stok = $request->stok;
         $obat->harga = $request->harga;
         $obat->save();
 
@@ -46,11 +49,13 @@ class ObatController extends Controller
         $request->validate([
             'nama_obat' => 'required|string|max:255',
             'kemasan' => 'required|string|max:35',
+            'stok' => 'required|integer|min:0',
             'harga' => 'required|integer',
         ]);
 
         $obat->nama_obat = $request->nama_obat;
         $obat->kemasan = $request->kemasan;
+        $obat->stok = $request->stok;
         $obat->harga = $request->harga;
         $obat->save();
 
@@ -63,6 +68,7 @@ class ObatController extends Controller
     public function destroy(Obat $obat)
     {
         $obat->delete();
+
         return redirect()
             ->route('obat.index')
             ->with('message', 'Data Obat berhasil dihapus')

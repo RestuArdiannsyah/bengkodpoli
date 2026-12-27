@@ -11,8 +11,16 @@ class Obat extends Model
     protected $fillable = [
         'nama_obat',
         'kemasan',
+        'stok',
         'harga',
     ];
+
+    protected function casts(): array
+    {
+        return [
+            'stok' => 'integer',
+        ];
+    }
 
     public function detailPeriksas()
     {

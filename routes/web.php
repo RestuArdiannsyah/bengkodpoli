@@ -1,25 +1,22 @@
 <?php
 
-
 use App\Http\Controllers\Admin\AdminPoliController;
 use App\Http\Controllers\Admin\DokterController;
+use App\Http\Controllers\Admin\ExportController;
 use App\Http\Controllers\Admin\ObatController;
 use App\Http\Controllers\Admin\PasienController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\Dokter\JadwalPeriksaController;
 use App\Http\Controllers\Dokter\PeriksaPasienController;
-use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\Dokter\RiwayatPasienController;
 use App\Http\Controllers\Pasien\PoliController as PasienPoliController;
 use App\Http\Controllers\Pasien\RiwayatPoliController;
+use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
-use App\Http\Controllers\Dokter\RiwayatPasienController;
-
-
 
 Route::get('/', function () {
     return view('welcome');
 });
-
 
 Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
 Route::post('/login', [AuthController::class, 'login']);
@@ -32,11 +29,16 @@ Route::middleware('auth')->group(function () {
     Route::put('/profile/password', [ProfileController::class, 'updatePassword'])->name('profile.password.update');
 });
 
-
 Route::middleware(['auth', 'role:admin'])->prefix('admin')->group(function () {
     Route::get('/dashboard', function () {
         return view('admin.dashboard');
     })->name('admin.dashboard');
+    Route::get('/exports/dokter/excel', [ExportController::class, 'dokterExcel'])->name('admin.exports.dokter.excel');
+    Route::get('/exports/dokter/pdf', [ExportController::class, 'dokterPdf'])->name('admin.exports.dokter.pdf');
+    Route::get('/exports/pasien/excel', [ExportController::class, 'pasienExcel'])->name('admin.exports.pasien.excel');
+    Route::get('/exports/pasien/pdf', [ExportController::class, 'pasienPdf'])->name('admin.exports.pasien.pdf');
+    Route::get('/exports/obat/excel', [ExportController::class, 'obatExcel'])->name('admin.exports.obat.excel');
+    Route::get('/exports/obat/pdf', [ExportController::class, 'obatPdf'])->name('admin.exports.obat.pdf');
     Route::resource('polis', AdminPoliController::class);
     Route::resource('dokter', DokterController::class);
     Route::resource('pasien', PasienController::class);
@@ -57,8 +59,6 @@ Route::middleware(['auth', 'role:dokter'])->prefix('dokter')->group(function () 
     Route::get('/riwayat-pasien', [RiwayatPasienController::class, 'index'])->name('riwayat-pasien.index');
     Route::get('/riwayat-pasien/{id}', [RiwayatPasienController::class, 'show'])->name('riwayat-pasien.show');
 });
-
-
 
 Route::middleware(['auth', 'role:pasien'])->prefix('pasien')->group(function () {
     Route::get('/dashboard', function () {

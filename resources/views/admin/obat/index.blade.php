@@ -6,13 +6,23 @@
             Data Obat
         </h2>
 
-        <a href="{{ route('obat.create') }}" class="inline-flex items-center gap-2 px-5 py-2.5
+        <div class="flex flex-wrap items-center gap-2">
+            <a href="{{ route('admin.exports.obat.excel') }}" class="inline-flex items-center gap-2 px-4 py-2.5 border border-green-700 bg-white text-green-700 hover:border-transparent hover:bg-green-700 hover:text-white rounded-lg text-sm font-semibold transition">
+                <i class="fas fa-file-excel"></i>
+                Export Excel
+            </a>
+            <a href="{{ route('admin.exports.obat.pdf') }}" class="inline-flex items-center gap-2 px-4 py-2.5 border border-red-700 bg-white text-red-700 hover:border-transparent hover:bg-red-700 hover:text-white rounded-lg text-sm font-semibold transition">
+                <i class="fas fa-file-pdf"></i>
+                Export PDF
+            </a>
+            <a href="{{ route('obat.create') }}" class="inline-flex items-center gap-2 px-5 py-2.5
                   bg-primary hover:bg-primary/90
                   text-white text-sm font-semibold
                   rounded-xl transition">
             <i class="fas fa-plus text-xs"></i>
             Tambah Obat
-        </a>
+            </a>
+        </div>
     </div>
 
     {{-- Card --}}
@@ -27,7 +37,9 @@
                         <tr>
                             <th class="px-6 py-4">Nama Obat</th>
                             <th class="px-6 py-4">Kemasan</th>
+                            <th class="px-6 py-4">Stok</th>
                             <th class="px-6 py-4">Harga</th>
+                            <th class="px-6 py-4 text-right">Aksi</th>
                         </tr>
                     </thead>
 
@@ -42,6 +54,10 @@
 
                             <td class="px-6 py-4 text-slate-600">
                                 {{ $obat->kemasan }}
+                            </td>
+
+                            <td class="px-6 py-4 text-slate-600">
+                                {{ $obat->stok }}
                             </td>
 
                             <td class="px-6 py-4 text-slate-600">
@@ -81,7 +97,7 @@
                         </tr>
                         @empty
                         <tr>
-                            <td colspan="6" class="text-center py-12 text-slate-400">
+                            <td colspan="5" class="text-center py-12 text-slate-400">
                                 <i class="fas fa-inbox text-3xl mb-3 block"></i>
                                 Belum ada data Obat
                             </td>
